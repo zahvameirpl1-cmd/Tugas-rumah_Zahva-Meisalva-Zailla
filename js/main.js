@@ -56,31 +56,7 @@ if (kotakPesan) {
 }
 
 // 4. Daftar proyek dan filter (halaman Proyek)
-const proyek = [
-    {
-        judul: "Halaman Profil Pertama",
-        kategori: "HTML",
-        gambar: "img/foto proyek modul1.png",
-        alt: "Tangkapan layar halaman profil",
-        deskripsi: "Halaman web pertama saya, dibuat dengan HTML dasar.",
-    },
-    {
-        judul: "Form Kontak",
-        kategori: "HTML",
-        gambar: "img/proyek-kontak.png",
-        alt: "Tangkapan layar form kontak berisi lima isian",
-        deskripsi: "Form dengan label dan validasi bawaan browser.",
-    },
-    {
-        judul: "Tabel Jadwal ",
-        kategori: "HTML",
-        gambar: "img/foto,jadwal.png",
-        alt: "Tangkapan layar tabel jadwal",
-        deskripsi: "Tabel Jadwal Pelajaran.",
-    },
-
-];
-
+let proyek = [];
 window.proyek = proyek;
 const daftarProyek = document.querySelector("#daftar-proyek");
 const jumlahProyek = document.querySelector("#jumlah-proyek");
@@ -118,9 +94,26 @@ function pasangFilter(idTombol, kategori) {
         }
     });
 }
+async function muatProyek() {
+    jumlahProyek.textContent = "Memuat proyek...";
 
+    try {
+        const response = await fetch("data/proyek.json");
+
+        if (!response.ok) {
+            throw new Error(`Status ${response.status}`);
+        }
+
+        proyek = await response.json();
+        tampilkanProyek(proyek);
+
+    } catch (error) {
+        jumlahProyek.textContent = "Data proyek gagal dimuat.";
+        console.error(error);
+    }
+}
 if (daftarProyek) {
-    tampilkanProyek(proyek);
+   muatProyek();
 
     pasangFilter("#filter-semua", "Semua");
     pasangFilter("#filter-html", "HTML");

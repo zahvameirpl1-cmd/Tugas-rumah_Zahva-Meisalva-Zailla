@@ -1,0 +1,24 @@
+
+[
+  {
+    "judul": "Halaman Profil Pertama",
+    "kategori": "HTML",
+    "gambar": "img/foto proyek modul1.png",
+    "alt": "Tangkapan layar halaman profil",
+    "deskripsi": "Halaman web pertama saya, dibuat dengan HTML dasar."
+  },
+  {
+    "judul": "Form Kontak",
+    "kategori": "HTML",
+    "gambar": "img/proyek-kontak.png",
+    "alt": "Tangkapan layar form kontak berisi lima isian",
+    "deskripsi": "Form dengan label dan validasi bawaan browser."
+  },
+  {
+    "judul": "Tabel Jadwal ",
+    "kategori": "HTML",
+    "gambar": "img/foto,jadwal.png",
+    "alt": "Tangkapan layar tabel jadwal",
+    "deskripsi": "Tabel Jadwal Pelajaran."
+  }
+]
