@@ -49,7 +49,6 @@
     }
   </style>
   <script src="js/main.js" defer></script>
-  <script src="js/tema.js" defer></script>
   <style>
   </style>
 </head>
@@ -123,54 +122,50 @@
 
         <section class="kartu">
           <h2>Keahlian</h2>
-          <ul>
-            <li>HTML dasar (sedang dipelajari)</li>
-            <li>Mengetik cepat</li>
-            <li>Desain poster dengan Canva</li>
-          </ul>
+          <p id="jumlah-skill"></p>
+          <ul id="daftar-skill"></ul>
+        </section>
+
+        <section class="kartu">
+          <h2>Jadwal Belajar</h2>
+          <table>
+            <caption>Jadwal belajar mandiri setiap minggu</caption>
+            <thead>
+              <tr>
+                <th>Hari</th>
+                <th>Waktu</th>
+                <th>Kegiatan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Senin</td>
+                <td>19.00 - 20.00</td>
+                <td>Membaca ulang modul</td>
+              </tr>
+              <tr>
+                <td>Rabu</td>
+                <td>19.00 - 21.00</td>
+                <td>Mengerjakan tugas praktik</td>
+              </tr>
+              <tr>
+                <td>Jumat</td>
+                <td>19.30 - 20.30</td>
+                <td>Merekam video dan menulis laporan</td>
+
+              </tr>
+            </tbody>
+          </table>
         </section>
       </div>
-
-      <section class="kartu">
-        <h2>Jadwal Belajar</h2>
-        <table>
-          <caption>Jadwal belajar mandiri setiap minggu</caption>
-          <thead>
-            <tr>
-              <th>Hari</th>
-              <th>Waktu</th>
-              <th>Kegiatan</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Senin</td>
-              <td>19.00 - 20.00</td>
-              <td>Membaca ulang modul</td>
-            </tr>
-            <tr>
-              <td>Rabu</td>
-              <td>19.00 - 21.00</td>
-              <td>Mengerjakan tugas praktik</td>
-            </tr>
-            <tr>
-              <td>Jumat</td>
-              <td>19.30 - 20.30</td>
-              <td>Merekam video dan menulis laporan</td>
-              <td>id="daftar-repo"</td>
-            </tr>
-          </tbody>
-        </table>
-      </section>
-    </div>
   </main>
 
   <script src="js/latihan.js" defer></script>
-    <script>
+  <script>
     const btnTema = document.getElementById("btnTema");
     const body = document.body;
 
-    btnTema.addEventListener("click", function() {
+    btnTema.addEventListener("click", function () {
 
       body.classList.toggle("dark-mode");
 

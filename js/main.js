@@ -1,39 +1,49 @@
 // JavaScript portofolio Zahva Meisaalva Zailla
 // Dipasang di ketiga halaman dengan defer
 
-// 1. Daftar keahlian (halaman Beranda)
-const skills = [
-    { nama: "HTML", level: "Menengah" },
-    { nama: "CSS", level: "Menengah" },
-    { nama: "Git dan GitHub", level: "Dasar" },
-    { nama: "Desain poster dengan Canva", level: "Mahir" },
-];
-skills.push({ nama: "JavaScript", level: "Dasar" });
-
+// 1. Daftar keahlian (halaman Beranda), data dari
+// data/keahlian.json
 const daftarSkill = document.querySelector("#daftar-skill");
 const jumlahSkill = document.querySelector("#jumlah-skill");
 
-if (daftarSkill) {
-    skills.forEach((skill) => {
-        const item = document.createElement("li");
-        item.textContent = `${skill.nama} (${skill.level})`;
-        daftarSkill.appendChild(item);
-    });
-    jumlahSkill.textContent = `Ada ${skills.length} keahlian yang sedang saya kembangkan.`;
+async function muatKeahlian() {
+    try {
+        const response = await fetch("data/keahlian.json");
+        if (!response.ok) {
+            throw new Error(`Status ${response.status}`);
+        }
+        const skills = await response.json();
+
+        skills.forEach((skill) => {
+            const item = document.createElement("li");
+            item.textContent = `${skill.nama} (${skill.level})`;
+            daftarSkill.appendChild(item);
+        });
+
+        jumlahSkill.textContent = `Ada ${skills.length} keahlian yang sedang saya kembangkan.`;
+    } catch (error) {
+        jumlahSkill.textContent = "Daftar keahlian gagal dimuat.";
+        console.error(error);
+    }
 }
 
+if (daftarSkill) {
+    muatKeahlian();
+}
 // 2. Tema gelap (semua halaman)
-const tombolTema = document.querySelector("#tombol-tema");
+const tombolTema = document.querySelector("#btnTema");
 
-tombolTema.addEventListener("click", () => {
-    document.body.classList.toggle("gelap");
+if (tombolTema) {
+    tombolTema.addEventListener("click", () => {
+        document.body.classList.toggle("dark-mode");
 
-    if (document.body.classList.contains("gelap")) {
-        tombolTema.textContent = "Mode Terang";
-    } else {
-        tombolTema.textContent = "Mode Gelap";
-    }
-});
+        if (document.body.classList.contains("dark-mode")) {
+            tombolTema.textContent = "☀️ Mode Terang";
+        } else {
+            tombolTema.textContent = "🌙 Mode Gelap";
+        }
+    });
+}
 
 // 3. Penghitung karakter pesan (halaman Kontak)
 const kotakPesan = document.querySelector("#pesan");
@@ -117,19 +127,43 @@ if (daftarProyek) {
     pasangFilter("#filter-css", "CSS");
     pasangFilter("#filter-javascript", "JavaScript");
 }
+// 5. Repositori GitHub terbaru (halaman Proyek)
+const username = "zahvameirpl1-cmd";
+const alamatRepo = `https://api.github.com/users/${username}/repos`;
+const pilihan = "?sort=updated&per_page=6";
 
-// Tombol tampil/sembunyikan repositori
-const tombolRepo = document.getElementById("tombol-repo");
-const daftarRepo = document.getElementById("daftar-repo");
+const daftarRepo = document.querySelector("#daftar-repo");
+const statusRepo = document.querySelector("#status-repo");
 
-if (tombolRepo && daftarRepo) {
-    tombolRepo.addEventListener("click", function () {
-        daftarRepo.classList.toggle("tersembunyi");
+async function ambilRepo() {
+    statusRepo.textContent = "Memuat...";
 
-        if (daftarRepo.classList.contains("tersembunyi")) {
-            tombolRepo.textContent = "Tampilkan Repositori";
-        } else {
-            tombolRepo.textContent = "Sembunyikan Repositori";
+    try {
+        const response = await fetch(alamatRepo + pilihan);
+
+        if (!response.ok) {
+            throw new Error(`Status ${response.status}`);
         }
-    });
+
+        const repos = await response.json();
+
+        repos.forEach((repo) => {
+            const item = document.createElement("li");
+            const tautan = document.createElement("a");
+            tautan.href = repo.html_url;
+            tautan.target = "_blank";
+            tautan.textContent = repo.name;
+            item.appendChild(tautan);
+            daftarRepo.appendChild(item);
+        });
+
+        statusRepo.textContent = `${repos.length} repositori yang terakhir diperbarui:`;
+    } catch (error) {
+        statusRepo.textContent = "Maaf, daftar repositori gagal dimuat. Periksa username atau coba lagi nanti.";
+        console.error(error);
+    }
+}
+
+if (daftarRepo) {
+    ambilRepo();
 }
